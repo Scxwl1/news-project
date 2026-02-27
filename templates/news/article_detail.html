@@ -1,0 +1,10 @@
+{% extends 'news/base.html' %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+    <article>
+        <h2>{{ article.title }}</h2>
+        <p>{{ article.content }}</p>
+        <p><small>Автор: {{ article.author.username }} | Опубликовано: {{ article.created_at|date:"d.m.Y H:i" }} | Последнее обновление: {{ article.updated_at|date:"d.m.Y H:i" }}</small></p>
+        <a href="{% url 'article_list' %}">Назад к списку</a>
+    </article>
+{% endblock %}

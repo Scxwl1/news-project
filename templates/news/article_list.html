@@ -1,0 +1,33 @@
+{% extends 'news/base.html' %}
+{% block title %}Список новостей{% endblock %}
+{% block content %}
+    <h2>Последние новости</h2>
+    <ul>
+        {% for article in articles %}
+            <li>
+                <h3><a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a></h3>
+                <p>{{ article.content|truncatewords:30 }}</p>
+                <small>Автор: {{ article.author.username }} | {{ article.created_at|date:"d.m.Y H:i" }}</small>
+            </li>
+        {% empty %}
+            <li>Нет новостей.</li>
+        {% endfor %}
+    </ul>
+    {% if is_paginated %}
+        <div class="pagination">
+            <span class="step-links">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1">&laquo; первая</a>
+                    <a href="?page={{ page_obj.previous_page_number }}">предыдущая</a>
+                {% endif %}
+                <span class="current">
+                    Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}.
+                </span>
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">следующая</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}">последняя &raquo;</a>
+                {% endif %}
+            </span>
+        </div>
+    {% endif %}
+{% endblock %}
